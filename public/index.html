@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Calculator</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      margin: 0;
+      background: linear-gradient(135deg, #f8ffae 0%, #43c6ac 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .calculator {
+      max-width: 340px;
+      margin: auto;
+      padding: 32px 24px 24px 24px;
+      background: #fffbe7;
+      border-radius: 18px;
+      box-shadow: 0 8px 32px 0 rgba(60, 60, 120, 0.18);
+      border: 2px solid #43c6ac;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: box-shadow 0.2s;
+    }
+    .calculator:hover {
+      box-shadow: 0 12px 40px 0 rgba(67, 198, 172, 0.25);
+    }
+    h2 {
+      color: #43c6ac;
+      margin-bottom: 18px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+    input, select {
+      width: 100%;
+      margin: 8px 0;
+      padding: 10px 12px;
+      font-size: 1.1rem;
+      border: 1.5px solid #43c6ac;
+      border-radius: 8px;
+      outline: none;
+      background: #f8ffae;
+      transition: border 0.2s;
+    }
+    input:focus, select:focus {
+      border: 2px solid #f7971e;
+      background: #fffbe7;
+    }
+    button {
+      width: 100%;
+      margin: 12px 0 0 0;
+      padding: 12px 0;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #fff;
+      background: linear-gradient(90deg, #43c6ac 0%, #f7971e 100%);
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 2px 8px 0 rgba(67, 198, 172, 0.10);
+      transition: background 0.2s, box-shadow 0.2s;
+    }
+    button:hover {
+      background: linear-gradient(90deg, #f7971e 0%, #43c6ac 100%);
+      box-shadow: 0 4px 16px 0 rgba(247, 151, 30, 0.15);
+    }
+    .result {
+      margin-top: 18px;
+      font-weight: bold;
+      font-size: 1.2rem;
+      color: #f7971e;
+      min-height: 1.5em;
+      text-align: center;
+      letter-spacing: 0.5px;
+    }
+    @media (max-width: 400px) {
+      .calculator { padding: 16px 4px; }
+      h2 { font-size: 1.1rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <h2>Simple Calculator</h2>
+    <input type="number" id="a" placeholder="First number">
+    <select id="op">
+      <option value="add">+</option>
+      <option value="subtract">-</option>
+      <option value="multiply">×</option>
+      <option value="divide">÷</option>
+    </select>
+    <input type="number" id="b" placeholder="Second number">
+    <button onclick="calculate()">Calculate</button>
+    <div class="result" id="result"></div>
+  </div>
+  <script>
+    async function calculate() {
+      const a = parseFloat(document.getElementById('a').value);
+      const b = parseFloat(document.getElementById('b').value);
+      const op = document.getElementById('op').value;
+      document.getElementById('result').textContent = 'Calculating...';
+      try {
+        const response = await fetch('/api/calculate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ a, b, op })
+        });
+        const data = await response.json();
+        document.getElementById('result').textContent = `Result: ${data.result}`;
+      } catch (err) {
+        document.getElementById('result').textContent = 'Error: Could not reach backend.';
+      }
+    }
+  </script>
+</body>
+</html>

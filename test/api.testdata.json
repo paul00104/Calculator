@@ -1,0 +1,8 @@
+[
+  { "a": 2, "b": 3, "op": "add", "expected": 5, "desc": "should add two numbers" },
+  { "a": 5, "b": 2, "op": "subtract", "expected": 3, "desc": "should subtract two numbers" },
+  { "a": 4, "b": 3, "op": "multiply", "expected": 12, "desc": "should multiply two numbers" },
+  { "a": 10, "b": 2, "op": "divide", "expected": 5, "desc": "should divide two numbers" },
+  { "a": 10, "b": 0, "op": "divide", "expected": "Error: Division by zero", "desc": "should handle division by zero" },
+  { "a": 1, "b": 1, "op": "modulo", "expected": "Error: Unknown operation", "desc": "should handle unknown operation" }
+]
