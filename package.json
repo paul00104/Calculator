@@ -1,23 +1,46 @@
 {
 
   "name": "hello-world-typescript",
+
   "version": "1.0.0",
+
   "description": "A simple Hello World project in TypeScript.",
+
   "main": "dist/index.js",
+
   "scripts": {
+
     "build": "tsc",
+
     "start": "node dist/index.js"
+
   },
+
   "author": "",
+
   "license": "MIT",
+
   "devDependencies": {
-  "chai": "4.3.10",
-  "chai-http": "4.3.0",
+
+    "@playwright/test": "^1.54.2",
+
+    "chai": "4.3.10",
+
+    "chai-http": "4.3.0",
+
     "typescript": "^5.0.0"
+
   },
+
   "dependencies": {
+
     "@types/express": "^5.0.3",
+
     "@types/node": "^24.2.1",
+
     "express": "^5.1.0"
+
   }
+
 }
+

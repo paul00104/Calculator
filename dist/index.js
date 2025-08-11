@@ -1,4 +1,6 @@
 "use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.calculate = calculate;
 function calculate(a, b, op) {
     switch (op) {
         case 'add':
@@ -13,9 +15,3 @@ function calculate(a, b, op) {
             return 'Error: Unknown operation';
     }
 }
-// Example usage:
-console.log('2 + 3 =', calculate(2, 3, 'add'));
-console.log('5 - 2 =', calculate(5, 2, 'subtract'));
-console.log('4 * 3 =', calculate(4, 3, 'multiply'));
-console.log('10 / 2 =', calculate(10, 2, 'divide'));
-console.log('10 / 0 =', calculate(10, 0, 'divide'));

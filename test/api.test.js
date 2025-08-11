@@ -10,6 +10,8 @@ const path = require('path');
 let serverInstance;
 let serverUrl = 'http://localhost:3000';
 
+const testData = require('./api.testdata.json');
+
 chai.use(chaiHttp);
 
 before((done) => {
@@ -44,3 +46,4 @@ describe('Calculator API', () => {
     });
   });
 });
+
